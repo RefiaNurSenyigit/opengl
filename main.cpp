@@ -11,10 +11,10 @@ int lastX, lastY;
 int isDragging = 0;
 
 // 2. penceredeki aktif view
-int currentView = 7;
+int currentView = 1;
 
 const char* viewNames[] = {
-    "Front", "Back", "Left", "Right", "Top", "Bottom", "Isometric", "Perspective"
+    "Front", "Back", "Left", "Right", "Top", "Bottom"
 };
 
 // her view için arka plan rengi
@@ -25,8 +25,6 @@ float bgColors[][3] = { //renk tonlarýný yapay zekaya seçtirdim.
     {0.18f, 0.14f, 0.04f},
     {0.08f, 0.18f, 0.22f},
     {0.16f, 0.06f, 0.20f},
-    {0.04f, 0.12f, 0.18f},
-    {0.06f, 0.06f, 0.06f},
 };
 
 void setupLight()
@@ -148,8 +146,6 @@ void applyView(int v)
     case 3: gluLookAt(4, 0, 0, 0, 0, 0, 0, 1, 0);  break; // sað
     case 4: gluLookAt(0, 4, 0, 0, 0, 0, 0, 0, -1); break; // üst
     case 5: gluLookAt(0, -4, 0, 0, 0, 0, 0, 0, 1);  break; // alt
-    case 6: gluLookAt(2.5, 2.5, 2.5, 0, 0, 0, 0, 1, 0); break; // izometrik
-    default: gluLookAt(3, 1.5, 3, 0, 0, 0, 0, 1, 0);  break; // perspektif
     }
 }
 
@@ -215,7 +211,7 @@ int main(int argc, char** argv)
 
     // menüyü oluþtur ve sað týka baðla
     glutCreateMenu(my_menuHandler);
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < 6; i++)
         glutAddMenuEntry(viewNames[i], i);
     glutAttachMenu(GLUT_RIGHT_BUTTON);
 
