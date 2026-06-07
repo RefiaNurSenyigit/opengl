@@ -11,7 +11,7 @@ int lastX, lastY;
 int isDragging = 0;
 
 // 2. penceredeki aktif view
-int currentView = 1;
+int currentView = 0;
 
 const char* viewNames[] = {
     "Front", "Back", "Left", "Right", "Top", "Bottom"
@@ -105,7 +105,7 @@ void my_reshape1(int w, int h)
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     gluPerspective(45.0, (double)w / h, 0.1, 100.0); 
-    glMatrixMode(GL_MODELVIEW);
+    glMatrixMode(GL_MODELVIEW); 
 }
 
 void mouse1(int button, int state, int x, int y)
